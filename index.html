@@ -146,6 +146,10 @@
           class="main-nav-btn flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-700 hover:text-white whitespace-nowrap transition">
           + Tambah Mata Pelajaran
         </button>
+        <button type="button" onclick="switchMainMenu('urutmapel')" id="navBtn-urutmapel"
+          class="main-nav-btn flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-700 hover:text-white whitespace-nowrap transition">
+          Atur Urutan Mata Pelajaran
+        </button>
         <button type="button" onclick="switchMainMenu('headerfooter')" id="navBtn-headerfooter"
           class="main-nav-btn flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl text-slate-300 hover:bg-slate-700 hover:text-white whitespace-nowrap transition">
           Hapus Header / Footer
@@ -884,6 +888,22 @@
           <thead class="bg-slate-50 text-slate-600 text-xs"><tr><th class="p-3">No.</th><th class="p-3">Mata Pelajaran</th><th class="p-3 text-right">Aksi</th></tr></thead>
           <tbody id="masterMapelBody" class="divide-y"></tbody>
         </table>
+      </div>
+    </div>
+
+    <div id="view-urutmapel" class="no-print hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">Atur Urutan Mata Pelajaran</h2>
+        <p class="text-xs text-slate-500">Gunakan tombol panah atas dan bawah untuk mengatur urutan mata pelajaran. Urutan ini diterapkan pada daftar nilai dan rapor.</p>
+      </div>
+      <div class="overflow-x-auto border rounded-xl">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-600 text-xs"><tr><th class="p-3 w-16 text-center">Urutan</th><th class="p-3">Mata Pelajaran</th><th class="p-3 text-right">Atur Posisi</th></tr></thead>
+          <tbody id="orderMapelBody" class="divide-y"></tbody>
+        </table>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="resetMapelOrder()" class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50">Kembalikan Urutan Awal</button>
       </div>
     </div>
 
@@ -1668,10 +1688,12 @@
     ];
 
     let customMapel = [];
+    let mapelOrder = [];
     let printHeaderEnabled = true;
     let printFooterEnabled = true;
     try {
       customMapel = JSON.parse(localStorage.getItem("bukuInduk_customMapel") || "[]");
+      mapelOrder = JSON.parse(localStorage.getItem("bukuInduk_mapelOrder") || "[]");
       printHeaderEnabled = localStorage.getItem("bukuInduk_printHeaderEnabled") !== "false";
       printFooterEnabled = localStorage.getItem("bukuInduk_printFooterEnabled") !== "false";
     } catch (e) { customMapel = []; }
@@ -1679,7 +1701,12 @@
     function getActiveMapel() {
       const base = DEFAULT_MAPEL.filter(m => m.nama && m.nama.trim());
       const all = [...base, ...customMapel].slice(0, 20);
-      return all.map((m, i) => ({ no: i + 1, nama: m.nama }));
+      const byName = new Map(all.map(m => [m.nama, m]));
+      const ordered = [
+        ...mapelOrder.map(name => byName.get(name)).filter(Boolean),
+        ...all.filter(m => !mapelOrder.includes(m.nama))
+      ];
+      return ordered.map((m, i) => ({ no: i + 1, nama: m.nama }));
     }
 
     function saveCustomMapel() {
@@ -1694,6 +1721,46 @@
         const isCustom = customMapel.some(x => x.nama === m.nama);
         return `<tr><td class="p-3 text-center">${m.no}</td><td class="p-3">${escapeHtml(m.nama)}</td><td class="p-3 text-right">${isCustom ? `<button type="button" onclick="removeCustomMapel('${escapeAttr(m.nama)}')" class="px-3 py-1.5 text-xs rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100">Hapus</button>` : `<span class="text-xs text-slate-400">Bawaan</span>`}</td></tr>`;
       }).join("") || `<tr><td colspan="3" class="p-4 text-center text-slate-400">Belum ada mata pelajaran.</td></tr>`;
+    }
+
+    function saveMapelOrder() {
+      mapelOrder = getActiveMapel().map(m => m.nama);
+      try { localStorage.setItem("bukuInduk_mapelOrder", JSON.stringify(mapelOrder)); } catch (e) {}
+    }
+
+    function renderOrderMapel() {
+      const body = document.getElementById("orderMapelBody");
+      if (!body) return;
+      const rows = getActiveMapel();
+      body.innerHTML = rows.map((m, i) => `
+        <tr>
+          <td class="p-3 text-center font-semibold">${i + 1}</td>
+          <td class="p-3">${escapeHtml(m.nama)}</td>
+          <td class="p-3 text-right whitespace-nowrap">
+            <button type="button" onclick="moveMapelOrder(${i}, -1)" ${i === 0 ? 'disabled' : ''} aria-label="Naikkan ${escapeAttr(m.nama)}" class="px-3 py-1.5 mr-1 text-xs rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed">↑</button>
+            <button type="button" onclick="moveMapelOrder(${i}, 1)" ${i === rows.length - 1 ? 'disabled' : ''} aria-label="Turunkan ${escapeAttr(m.nama)}" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 disabled:opacity-30 disabled:cursor-not-allowed">↓</button>
+          </td>
+        </tr>`).join("") || `<tr><td colspan="3" class="p-4 text-center text-slate-400">Belum ada mata pelajaran.</td></tr>`;
+    }
+
+    function moveMapelOrder(index, direction) {
+      const names = getActiveMapel().map(m => m.nama);
+      const target = index + direction;
+      if (target < 0 || target >= names.length) return;
+      [names[index], names[target]] = [names[target], names[index]];
+      mapelOrder = names;
+      try { localStorage.setItem("bukuInduk_mapelOrder", JSON.stringify(mapelOrder)); } catch (e) {}
+      renderOrderMapel();
+      renderMasterMapel();
+      showToast("Urutan mata pelajaran berhasil diperbarui.", "success");
+    }
+
+    function resetMapelOrder() {
+      mapelOrder = [];
+      try { localStorage.removeItem("bukuInduk_mapelOrder"); } catch (e) {}
+      renderOrderMapel();
+      renderMasterMapel();
+      showToast("Urutan mata pelajaran dikembalikan ke urutan awal.", "info");
     }
 
     function addCustomMapel() {
@@ -2359,7 +2426,7 @@
     // =========================================================================
     function switchMainMenu(menuKey) {
       currentMainMenu = menuKey;
-      ["siswa", "sekolah", "semester", "cetak", "mapel", "headerfooter"].forEach(key => {
+      ["siswa", "sekolah", "semester", "cetak", "mapel", "urutmapel", "headerfooter"].forEach(key => {
         const viewEl = document.getElementById("view-" + key);
         const btnEl = document.getElementById("navBtn-" + key);
         if (viewEl) viewEl.classList.toggle("hidden", key !== menuKey);
@@ -2372,6 +2439,8 @@
 
       if (menuKey === "mapel") {
         renderMasterMapel();
+      } else if (menuKey === "urutmapel") {
+        renderOrderMapel();
       } else if (menuKey === "headerfooter") {
         loadHeaderFooterSettings();
       } else if (menuKey === "sekolah") {
