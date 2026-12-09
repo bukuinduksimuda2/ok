@@ -181,8 +181,8 @@
             Sistem Administrasi Akademik
           </span>
           <h2 class="text-xl font-extrabold tracking-tight text-white">APLIKASI BUKU INDUK</h2>
-          <p id="loginSchoolName" class="text-sm font-bold text-amber-300 mt-1">SD Negeri Sidomukti 2 01</p>
-          <p id="loginSchoolMeta" class="text-[11px] text-slate-300 mt-0.5">NPSN: 20509198 • Kabupaten Magetan</p>
+          <p id="loginSchoolName" class="text-sm font-bold text-amber-300 mt-1">SD Negeri Harapan Bangsa 01</p>
+          <p id="loginSchoolMeta" class="text-[11px] text-slate-300 mt-0.5">NPSN: 20500001 • Kota Malang</p>
         </div>
       </div>
 
@@ -665,7 +665,7 @@
                 <div class="md:col-span-2"><label class="block text-xs font-semibold mb-1">41c. Alasan Keluar / Pindah</label><input name="alasan_keluar" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
                 <div><label class="block text-xs font-semibold mb-1">41d. Sekolah Tujuan</label><input name="sekolah_tujuan" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
                 <div><label class="block text-xs font-semibold mb-1">41e. Kecamatan</label><input name="kecamatan_tujuan" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
-                <div><label class="block text-xs font-semibold mb-1">41f. Kabupaten / Kabupaten</label><input name="kab_Kabupaten_tujuan" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
+                <div><label class="block text-xs font-semibold mb-1">41f. Kabupaten / Kota</label><input name="kab_kota_tujuan" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
                 <div><label class="block text-xs font-semibold mb-1">41g. Provinsi</label><input name="provinsi_tujuan" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
                 <div><label class="block text-xs font-semibold mb-1">42a. Tamat Belajar / Lulus Tahun</label><input name="tahun_lulus" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
                 <div><label class="block text-xs font-semibold mb-1">42b. Nomor Ijazah / STL</label><input name="nomor_ijazah" class="w-full px-3 py-1.5 text-sm border rounded-xl" /></div>
@@ -947,7 +947,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 <div class="sm:col-span-2 md:col-span-3">
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Instansi / Dinas Induk (Baris 1 Kop Surat)</label>
-                  <input id="schDinas" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" placeholder="PEMERINTAH Kabupaten Magetan • DINAS PENDIDIKAN DAN KEBUDAYAAN" />
+                  <input id="schDinas" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" placeholder="PEMERINTAH KOTA MALANG • DINAS PENDIDIKAN DAN KEBUDAYAAN" />
                 </div>
                 <div class="sm:col-span-2">
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Sekolah *</label>
@@ -984,16 +984,16 @@
                   <input id="schAlamat" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Desa / Desa</label>
-                  <input id="schDesa" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Kelurahan / Desa</label>
+                  <input id="schKelurahan" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Kecamatan</label>
                   <input id="schKecamatan" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Kabupaten / Kabupaten</label>
-                  <input id="schKabKabupaten" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Kabupaten / Kota</label>
+                  <input id="schKabKota" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Provinsi</label>
@@ -1040,7 +1040,7 @@
                 <div class="flex items-center gap-3">
                   <div class="w-14 h-14 rounded-xl border bg-white flex items-center justify-center overflow-hidden shrink-0">
                     <img id="previewLogoKiri" src="" alt="Logo Kab" class="w-full h-full object-contain hidden" />
-                    <span id="phLogoKiri" class="text-[10px] text-slate-400 text-center">Logo<br/>Kab/Kabupaten</span>
+                    <span id="phLogoKiri" class="text-[10px] text-slate-400 text-center">Logo<br/>Kab/Kota</span>
                   </div>
                   <div class="space-y-1">
                     <div class="text-xs font-semibold text-slate-700">Logo Kiri (Kabupaten / Dinas)</div>
@@ -1200,7 +1200,7 @@
                 <!-- Diisi otomatis oleh renderKopPreview() -->
               </div>
               <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
-                Tips: Anda dapat mengunggah logo Kabupaten/Kabupaten dan logo Sekolah agar tampilan cetak Buku Induk maupun Rapor terlihat resmi seperti dokumen dinas.
+                Tips: Anda dapat mengunggah logo Kabupaten/Kota dan logo Sekolah agar tampilan cetak Buku Induk maupun Rapor terlihat resmi seperti dokumen dinas.
               </p>
             </div>
           </div>
@@ -1684,7 +1684,7 @@
       { no: 7, nama: "Pendidikan Jasmani, Olahraga dan Kesehatan" },
       { no: 8, nama: "Bahasa Inggris" },
       { no: 9, nama: "Mulok Basa Jawa" },
-      { no: 10, nama: "" }
+      { no: 10, nama: "Koding dan Kecerdasan Artifisial" }
     ];
 
     let customMapel = [];
@@ -1801,7 +1801,7 @@
         nama_lengkap: "Aisyah Putri Maharani",
         nama_panggilan: "Aisyah",
         jenis_kelamin: "P",
-        tempat_lahir: "Magetan",
+        tempat_lahir: "Malang",
         tanggal_lahir: "2016-05-14",
         agama: "Islam",
         kewarganegaraan: "Indonesia",
@@ -1810,7 +1810,7 @@
         jml_saudara_tiri: 0,
         jml_saudara_angkat: 0,
         bahasa_sehari_hari: "Bahasa Indonesia",
-        alamat: "Jl. Merpati No. 8, Lowokwaru, Magetan",
+        alamat: "Jl. Merpati No. 8, Lowokwaru, Malang",
         no_telp_hp: "081234567890",
         tinggal_dengan: "Orang Tua",
         jarak_ke_sekolah_km: 1.4,
@@ -1821,7 +1821,7 @@
         berat_awal_kg: 20,
         asal_murid: "Baru",
         nama_tk: "TK Pertiwi 02",
-        alamat_tk: "Jl. Merpati No. 2, Magetan",
+        alamat_tk: "Jl. Merpati No. 2, Malang",
         tanggal_sttb: "2023-06-20",
         nomor_sttb: "STTB-TK/2023/014",
         pindahan_asal_sekolah: "",
@@ -1854,7 +1854,7 @@
         alasan_keluar: "",
         sekolah_tujuan: "",
         kecamatan_tujuan: "",
-        kab_Kabupaten_tujuan: "",
+        kab_kota_tujuan: "",
         provinsi_tujuan: "",
         tahun_lulus: "",
         nomor_ijazah: "",
@@ -1881,8 +1881,8 @@
             nilai: getActiveMapel().map((m, idx) => ({
               no_urut: m.no,
               nama_mapel: m.nama,
-              nilai_akhir: idx < 9 ? 88 + (idx % 5) : "",
-              capaian_kompetensi: idx < 9 ? `Menunjukkan penguasaan sangat baik pada materi ${m.nama}.` : ""
+              nilai_akhir: idx < 10 ? 88 + (idx % 5) : "",
+              capaian_kompetensi: idx < 10 ? `Menunjukkan penguasaan sangat baik pada materi ${m.nama}.` : ""
             })),
             ekskul: [
               { no_urut: 1, nama_ekskul: "Pramuka", keterangan: "Sangat aktif dan mengikuti kegiatan rutin." },
@@ -1906,8 +1906,8 @@
             nilai: getActiveMapel().map((m, idx) => ({
               no_urut: m.no,
               nama_mapel: m.nama,
-              nilai_akhir: idx < 9 ? 90 + (idx % 4) : "",
-              capaian_kompetensi: idx < 9 ? `Sangat terampil dan tuntas memahami kompetensi ${m.nama}.` : ""
+              nilai_akhir: idx < 10 ? 90 + (idx % 4) : "",
+              capaian_kompetensi: idx < 10 ? `Sangat terampil dan tuntas memahami kompetensi ${m.nama}.` : ""
             })),
             ekskul: [
               { no_urut: 1, nama_ekskul: "Pramuka", keterangan: "Sangat baik dan aktif memimpin regu." },
@@ -1934,7 +1934,7 @@
         jml_saudara_tiri: 0,
         jml_saudara_angkat: 0,
         bahasa_sehari_hari: "Bahasa Indonesia & Jawa",
-        alamat: "Jl. Soekarno Hatta Indah Blok C-14, Magetan",
+        alamat: "Jl. Soekarno Hatta Indah Blok C-14, Malang",
         no_telp_hp: "085711223344",
         tinggal_dengan: "Orang Tua",
         jarak_ke_sekolah_km: 2.1,
@@ -1945,7 +1945,7 @@
         berat_awal_kg: 21.5,
         asal_murid: "Baru",
         nama_tk: "TK Islam Al-Azhar",
-        alamat_tk: "Jl. Candi Panggung, Magetan",
+        alamat_tk: "Jl. Candi Panggung, Malang",
         tanggal_sttb: "2023-06-18",
         nomor_sttb: "STTB-TK/2023/089",
         pindahan_asal_sekolah: "",
@@ -1978,7 +1978,7 @@
         alasan_keluar: "",
         sekolah_tujuan: "",
         kecamatan_tujuan: "",
-        kab_Kabupaten_tujuan: "",
+        kab_kota_tujuan: "",
         provinsi_tujuan: "",
         tahun_lulus: "",
         nomor_ijazah: "",
@@ -2004,8 +2004,8 @@
             nilai: getActiveMapel().map((m, idx) => ({
               no_urut: m.no,
               nama_mapel: m.nama,
-              nilai_akhir: idx < 9 ? 85 + ((idx * 2) % 7) : "",
-              capaian_kompetensi: idx < 9 ? `Mampu memahami konsep dasar dan praktik ${m.nama} dengan baik.` : ""
+              nilai_akhir: idx < 10 ? 85 + ((idx * 2) % 7) : "",
+              capaian_kompetensi: idx < 10 ? `Mampu memahami konsep dasar dan praktik ${m.nama} dengan baik.` : ""
             })),
             ekskul: [
               { no_urut: 1, nama_ekskul: "Pramuka", keterangan: "Aktif dan disiplin." },
@@ -2023,7 +2023,7 @@
         nama_lengkap: "Clara Nathania Wijaya",
         nama_panggilan: "Clara",
         jenis_kelamin: "P",
-        tempat_lahir: "Magetan",
+        tempat_lahir: "Malang",
         tanggal_lahir: "2014-02-10",
         agama: "Kristen",
         kewarganegaraan: "Indonesia",
@@ -2032,7 +2032,7 @@
         jml_saudara_tiri: 0,
         jml_saudara_angkat: 0,
         bahasa_sehari_hari: "Bahasa Indonesia",
-        alamat: "Jl. Ijen Nirwana Blok B-05, Magetan",
+        alamat: "Jl. Ijen Nirwana Blok B-05, Malang",
         no_telp_hp: "081333998877",
         tinggal_dengan: "Orang Tua",
         jarak_ke_sekolah_km: 3.2,
@@ -2043,7 +2043,7 @@
         berat_awal_kg: 19.5,
         asal_murid: "Baru",
         nama_tk: "TK Santa Maria",
-        alamat_tk: "Jl. Raya Langsep, Magetan",
+        alamat_tk: "Jl. Raya Langsep, Malang",
         tanggal_sttb: "2020-06-15",
         nomor_sttb: "STTB-TK/2020/033",
         pindahan_asal_sekolah: "",
@@ -2074,13 +2074,13 @@
         tgl_meninggalkan_sekolah: "2026-06-15",
         kelas_ditinggalkan: "VI (Enam)",
         alasan_keluar: "Tamat Belajar / Lulus",
-        sekolah_tujuan: "SMP Negeri 1 Magetan",
+        sekolah_tujuan: "SMP Negeri 1 Malang",
         kecamatan_tujuan: "Klojen",
-        kab_Kabupaten_tujuan: "Kabupaten Magetan",
+        kab_kota_tujuan: "Kota Malang",
         provinsi_tujuan: "Jawa Timur",
         tahun_lulus: "2026",
         nomor_ijazah: "DN-05/D-SD/26/0019283",
-        melanjutkan_ke: "SMP Negeri 1 Magetan",
+        melanjutkan_ke: "SMP Negeri 1 Malang",
         status_aktif: "Lulus",
         riwayat_kesehatan: [
           { tahun_pelajaran: "2025/2026", semester: 2, berat_badan_kg: 41.0, tinggi_badan_cm: 148 }
@@ -2095,19 +2095,19 @@
             izin_hari: 0,
             tanpa_keterangan_hari: 0,
             keputusan_naik: "Lulus",
-            ke_kelas: "SMP Negeri 1 Magetan",
+            ke_kelas: "SMP Negeri 1 Malang",
             nama_wali_kelas: "Siti Aminah, S.Pd., M.Pd.",
             nip_wali_kelas: "197804112005012009",
             tanggal_rapor: "2026-06-15",
             nilai: getActiveMapel().map((m, idx) => ({
               no_urut: m.no,
               nama_mapel: m.nama,
-              nilai_akhir: idx < 9 ? 92 + (idx % 4) : "",
-              capaian_kompetensi: idx < 9 ? `Sangat kompeten dan tuntas pada seluruh tujuan pembelajaran ${m.nama}.` : ""
+              nilai_akhir: idx < 10 ? 92 + (idx % 4) : "",
+              capaian_kompetensi: idx < 10 ? `Sangat kompeten dan tuntas pada seluruh tujuan pembelajaran ${m.nama}.` : ""
             })),
             ekskul: [
               { no_urut: 1, nama_ekskul: "Pramuka", keterangan: "Sangat baik." },
-              { no_urut: 2, nama_ekskul: "Paduan Suara", keterangan: "Berprestasi tingkat Kabupaten." },
+              { no_urut: 2, nama_ekskul: "Paduan Suara", keterangan: "Berprestasi tingkat kota." },
               { no_urut: 3, nama_ekskul: "", keterangan: "" }
             ]
           }
@@ -2116,25 +2116,25 @@
     ];
 
     let schoolConfig = {
-      dinas_induk: "PEMERINTAH Kabupaten Magetan • DINAS PENDIDIKAN DAN KEBUDAYAAN",
-      nama_sekolah: "SD Negeri Sidomukti 2 01",
+      dinas_induk: "PEMERINTAH KOTA MALANG • DINAS PENDIDIKAN DAN KEBUDAYAAN",
+      nama_sekolah: "SD Negeri Harapan Bangsa 01",
       status_sekolah: "Negeri",
-      npsn: "20509198",
+      npsn: "20500001",
       nss: "101056101001",
       akreditasi: "A",
-      alamat_sekolah: "Jl. Batik Sidomukti",
-      Desa: "Sidomukti",
-      kecamatan: "Sidomukti",
-      kab_Kabupaten: "Kabupaten Magetan",
+      alamat_sekolah: "Jl. Pendidikan No. 12",
+      kelurahan: "Lowokwaru",
+      kecamatan: "Lowokwaru",
+      kab_kota: "Kota Malang",
       provinsi: "Jawa Timur",
-      kode_pos: "63361",
+      kode_pos: "65141",
       telepon: "(0341) 551234",
-      email: "sdnsidomuktidua@gmail.com",
-      website: "www.sdnsidomuktidua.sch.id",
-      kepala_sekolah: "Yohana Harnawan, S.Pd.",
-      nip_kepala_sekolah: "198005072009011005",
+      email: "sdnharapanbangsa01@pendidikan.malangkota.go.id",
+      website: "www.sdnharapanbangsa01.sch.id",
+      kepala_sekolah: "Drs. Budi Santoso, M.Pd.",
+      nip_kepala_sekolah: "197005121998031005",
       tanggal_ttd_default: "2026-12-19",
-      logo_kiri: "https://drive.google.com/file/d/1GMyo6QaqMktzRJBmilb-hFWSg31at4B7/view?usp=sharing",
+      logo_kiri: "",
       logo_kanan: "",
       kop_enabled: true,
       kop_logo_layout: "both",
@@ -2184,8 +2184,8 @@
       const metaEl = document.getElementById("loginSchoolMeta");
       const imgEl = document.getElementById("loginSchoolLogo");
       const fbEl = document.getElementById("loginSchoolLogoFallback");
-      if (nameEl) nameEl.textContent = schoolConfig.nama_sekolah || "SD Negeri Sidomukti 2 01";
-      if (metaEl) metaEl.textContent = `NPSN: ${schoolConfig.npsn || "-"} • ${schoolConfig.kab_Kabupaten || schoolConfig.alamat_sekolah || ""}`;
+      if (nameEl) nameEl.textContent = schoolConfig.nama_sekolah || "SD Negeri Harapan Bangsa 01";
+      if (metaEl) metaEl.textContent = `NPSN: ${schoolConfig.npsn || "-"} • ${schoolConfig.kab_kota || schoolConfig.alamat_sekolah || ""}`;
 
       const logoSrc = schoolConfig.logo_kanan || schoolConfig.logo_kiri || "";
       if (imgEl && fbEl) {
@@ -2641,7 +2641,7 @@
     function updateHeaderSchoolInfo() {
       const el = document.getElementById("headerSchoolInfo");
       if (el) {
-        el.textContent = `${schoolConfig.nama_sekolah} • NPSN: ${schoolConfig.npsn || "-"} • ${schoolConfig.kab_Kabupaten || ""}`;
+        el.textContent = `${schoolConfig.nama_sekolah} • NPSN: ${schoolConfig.npsn || "-"} • ${schoolConfig.kab_kota || ""}`;
       }
       updateLoginSchoolBranding();
     }
@@ -2701,9 +2701,9 @@
       document.getElementById("schNss").value = schoolConfig.nss || "";
       document.getElementById("schAkreditasi").value = schoolConfig.akreditasi || "";
       document.getElementById("schAlamat").value = schoolConfig.alamat_sekolah || "";
-      document.getElementById("schDesa").value = schoolConfig.Desa || "";
+      document.getElementById("schKelurahan").value = schoolConfig.kelurahan || "";
       document.getElementById("schKecamatan").value = schoolConfig.kecamatan || "";
-      document.getElementById("schKabKabupaten").value = schoolConfig.kab_Kabupaten || "";
+      document.getElementById("schKabKota").value = schoolConfig.kab_kota || "";
       document.getElementById("schProvinsi").value = schoolConfig.provinsi || "";
       document.getElementById("schKodePos").value = schoolConfig.kode_pos || "";
       document.getElementById("schTelepon").value = schoolConfig.telepon || "";
@@ -2787,9 +2787,9 @@
         nss: document.getElementById("schNss").value.trim(),
         akreditasi: document.getElementById("schAkreditasi").value.trim(),
         alamat_sekolah: document.getElementById("schAlamat").value.trim(),
-        Desa: document.getElementById("schDesa").value.trim(),
+        kelurahan: document.getElementById("schKelurahan").value.trim(),
         kecamatan: document.getElementById("schKecamatan").value.trim(),
-        kab_Kabupaten: document.getElementById("schKabKabupaten").value.trim(),
+        kab_kota: document.getElementById("schKabKota").value.trim(),
         provinsi: document.getElementById("schProvinsi").value.trim(),
         kode_pos: document.getElementById("schKodePos").value.trim(),
         telepon: document.getElementById("schTelepon").value.trim(),
@@ -2834,9 +2834,9 @@
 
       const alamatParts = [
         cfg.alamat_sekolah,
-        cfg.Desa ? `Kel. ${cfg.Desa}` : "",
+        cfg.kelurahan ? `Kel. ${cfg.kelurahan}` : "",
         cfg.kecamatan ? `Kec. ${cfg.kecamatan}` : "",
-        cfg.kab_Kabupaten,
+        cfg.kab_kota,
         cfg.provinsi,
         cfg.kode_pos ? `Kode Pos ${cfg.kode_pos}` : ""
       ].filter(Boolean).join(", ");
@@ -3659,17 +3659,17 @@
         "wali_alamat", "wali_hubungan_keluarga",
         "beasiswa_keterangan", "beasiswa_tahun",
         "tgl_meninggalkan_sekolah", "kelas_ditinggalkan", "alasan_keluar",
-        "sekolah_tujuan", "kecamatan_tujuan", "kab_Kabupaten_tujuan", "provinsi_tujuan",
+        "sekolah_tujuan", "kecamatan_tujuan", "kab_kota_tujuan", "provinsi_tujuan",
         "tahun_lulus", "nomor_ijazah", "melanjutkan_ke"
       ];
 
       const sampleRow = [
         "2026001", "0198765432", "Budi Pratama Putra", "Budi", "L",
-        "Magetan", "2019-04-12", "Islam", "Indonesia",
+        "Malang", "2019-04-12", "Islam", "Indonesia",
         1, 1, 0, 0,
-        "Bahasa Indonesia", "Jl. Melati No. 15, Magetan", "081299887766", "Orang Tua",
+        "Bahasa Indonesia", "Jl. Melati No. 15, Malang", "081299887766", "Orang Tua",
         1.2, "A", "Tidak ada", "Tidak ada",
-        116, 20.5, "Baru", "TK Tunas Bangsa", "Jl. Melati No. 3, Magetan",
+        116, 20.5, "Baru", "TK Tunas Bangsa", "Jl. Melati No. 3, Malang",
         "2026-06-15", "STTB-TK/2026/009", "", "",
         "", "", "2026-07-13", "I (Satu)",
         "Agus Pratama", "1989", "Islam", "S1", "Karyawan Swasta",
@@ -3785,7 +3785,7 @@
               alasan_keluar: String(raw.alasan_keluar || "").trim(),
               sekolah_tujuan: String(raw.sekolah_tujuan || "").trim(),
               kecamatan_tujuan: String(raw.kecamatan_tujuan || "").trim(),
-              kab_Kabupaten_tujuan: String(raw.kab_Kabupaten_tujuan || "").trim(),
+              kab_kota_tujuan: String(raw.kab_kota_tujuan || "").trim(),
               provinsi_tujuan: String(raw.provinsi_tujuan || "").trim(),
               tahun_lulus: String(raw.tahun_lulus || "").trim(),
               nomor_ijazah: String(raw.nomor_ijazah || "").trim(),
@@ -3934,6 +3934,7 @@
         "pjok_nilai", "pjok_cp",
         "bing_nilai", "bing_cp",
         "mulok_jawa_nilai", "mulok_jawa_cp",
+        "koding_ka_nilai", "koding_ka_cp",
         "sakit", "izin", "alfa",
         "ekskul_1", "ket_ekskul_1",
         "ekskul_2", "ket_ekskul_2",
@@ -3954,7 +3955,7 @@
         rowsToExport = matchingStudents.map(st => [
           st.nisn, st.nis, st.nama_lengkap, targetKelas, targetSem, targetTapel,
           "", "", "", "", "", "", "", "", "", "",
-          "Seni Rupa", "", "", "", "", "", "", "", "",
+          "Seni Rupa", "", "", "", "", "", "", "", "", "", "",
           0, 0, 0,
           "Pramuka", "", "", "",
           "", "",
@@ -3974,6 +3975,7 @@
           92, "Aktif dan menguasai gerak dasar permainan.",
           87, "Memahami kosakata bahasa Inggris sehari-hari.",
           88, "Mampu membaca dan menulis kalimat sederhana bahasa Jawa.",
+          90, "Mampu memahami logika pemrograman dasar dan pemanfaatan kecerdasan artifisial.",
           0, 0, 0,
           "Pramuka", "Aktif mengikuti latihan rutin",
           "", "",
@@ -4047,7 +4049,8 @@
             { no: 5, defaultName: "Ilmu Pengetahuan Alam dan Sosial", nKey: "ipas_nilai", cKey: "ipas_cp" },
             { no: 7, defaultName: "Pendidikan Jasmani, Olahraga dan Kesehatan", nKey: "pjok_nilai", cKey: "pjok_cp" },
             { no: 8, defaultName: "Bahasa Inggris", nKey: "bing_nilai", cKey: "bing_cp" },
-            { no: 9, defaultName: "Mulok Basa Jawa", nKey: "mulok_jawa_nilai", cKey: "mulok_jawa_cp" }
+            { no: 9, defaultName: "Mulok Basa Jawa", nKey: "mulok_jawa_nilai", cKey: "mulok_jawa_cp" },
+            { no: 10, defaultName: "Koding dan Kecerdasan Artifisial", nKey: "koding_ka_nilai", cKey: "koding_ka_cp" }
           ];
 
           let invalidScore = false;
@@ -4461,7 +4464,7 @@
                   <tr><td class="font-semibold">NPSN</td><td>:</td><td>${escapeHtml(schoolConfig.npsn || "-")}</td></tr>
                 </table>
               </div>
-              ${printFooterEnabled ? `<div class="text-center text-xs text-slate-600 border-t pt-4">${escapeHtml(schoolConfig.kab_Kabupaten || "")}${schoolConfig.provinsi ? ", " + escapeHtml(schoolConfig.provinsi) : ""}</div>` : ""}
+              ${printFooterEnabled ? `<div class="text-center text-xs text-slate-600 border-t pt-4">${escapeHtml(schoolConfig.kab_kota || "")}${schoolConfig.provinsi ? ", " + escapeHtml(schoolConfig.provinsi) : ""}</div>` : ""}
             </div>
           `;
         }
@@ -4606,8 +4609,8 @@
                 <tr><td class="w-9 text-center">40.</td><td class="w-64">Menerima Beasiswa</td><td>${escapeHtml(s.beasiswa_keterangan || "-")} ${s.beasiswa_tahun ? `(Tahun: ${escapeHtml(s.beasiswa_tahun)})` : ""}</td></tr>
                 <tr>
                   <td class="text-center">41.</td>
-                  <td>Meninggalkan Sekolah<br/>a. Tanggal Meninggalkan Sekolah<br/>b. Kelas yang Ditinggalkan<br/>c. Alasan Keluar / Pindah<br/>d. Sekolah Tujuan<br/>e. Kecamatan Tujuan<br/>f. Kabupaten / Kabupaten Tujuan<br/>g. Provinsi Tujuan</td>
-                  <td><br/>a. ${escapeHtml(s.tgl_meninggalkan_sekolah || "-")}<br/>b. ${escapeHtml(s.kelas_ditinggalkan || "-")}<br/>c. ${escapeHtml(s.alasan_keluar || "-")}<br/>d. ${escapeHtml(s.sekolah_tujuan || "-")}<br/>e. ${escapeHtml(s.kecamatan_tujuan || "-")}<br/>f. ${escapeHtml(s.kab_Kabupaten_tujuan || "-")}<br/>g. ${escapeHtml(s.provinsi_tujuan || "-")}</td>
+                  <td>Meninggalkan Sekolah<br/>a. Tanggal Meninggalkan Sekolah<br/>b. Kelas yang Ditinggalkan<br/>c. Alasan Keluar / Pindah<br/>d. Sekolah Tujuan<br/>e. Kecamatan Tujuan<br/>f. Kabupaten / Kota Tujuan<br/>g. Provinsi Tujuan</td>
+                  <td><br/>a. ${escapeHtml(s.tgl_meninggalkan_sekolah || "-")}<br/>b. ${escapeHtml(s.kelas_ditinggalkan || "-")}<br/>c. ${escapeHtml(s.alasan_keluar || "-")}<br/>d. ${escapeHtml(s.sekolah_tujuan || "-")}<br/>e. ${escapeHtml(s.kecamatan_tujuan || "-")}<br/>f. ${escapeHtml(s.kab_kota_tujuan || "-")}<br/>g. ${escapeHtml(s.provinsi_tujuan || "-")}</td>
                 </tr>
                 <tr>
                   <td class="text-center">42.</td>
@@ -4720,7 +4723,7 @@
                     <div>NIP. ${escapeHtml(r.nip_wali_kelas || ".........................")}</div>
                   </div>
                   <div>
-                    <div>${escapeHtml(schoolConfig.kab_Kabupaten || "Magetan")}, ${escapeHtml(r.tanggal_rapor || schoolConfig.tanggal_ttd_default || "....................")}</div>
+                    <div>${escapeHtml(schoolConfig.kab_kota || "Malang")}, ${escapeHtml(r.tanggal_rapor || schoolConfig.tanggal_ttd_default || "....................")}</div>
                     <div>Kepala Sekolah</div>
                     <div class="h-14"></div>
                     <div class="font-bold underline">${escapeHtml(schoolConfig.kepala_sekolah || ".........................")}</div>
