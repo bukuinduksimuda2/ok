@@ -984,8 +984,8 @@
                   <input id="schAlamat" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Kelurahan / Desa</label>
-                  <input id="schKelurahan" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Desa / Desa</label>
+                  <input id="schDesa" oninput="renderKopPreview()" class="w-full px-3.5 py-2 text-sm border rounded-xl" />
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Kecamatan</label>
@@ -2123,7 +2123,7 @@
       nss: "101056101001",
       akreditasi: "A",
       alamat_sekolah: "Jl. Batik Sidomukti",
-      kelurahan: "Sidomukti",
+      Desa: "Sidomukti",
       kecamatan: "Sidomukti",
       kab_Kabupaten: "Kabupaten Magetan",
       provinsi: "Jawa Timur",
@@ -2701,7 +2701,7 @@
       document.getElementById("schNss").value = schoolConfig.nss || "";
       document.getElementById("schAkreditasi").value = schoolConfig.akreditasi || "";
       document.getElementById("schAlamat").value = schoolConfig.alamat_sekolah || "";
-      document.getElementById("schKelurahan").value = schoolConfig.kelurahan || "";
+      document.getElementById("schDesa").value = schoolConfig.Desa || "";
       document.getElementById("schKecamatan").value = schoolConfig.kecamatan || "";
       document.getElementById("schKabKabupaten").value = schoolConfig.kab_Kabupaten || "";
       document.getElementById("schProvinsi").value = schoolConfig.provinsi || "";
@@ -2787,7 +2787,7 @@
         nss: document.getElementById("schNss").value.trim(),
         akreditasi: document.getElementById("schAkreditasi").value.trim(),
         alamat_sekolah: document.getElementById("schAlamat").value.trim(),
-        kelurahan: document.getElementById("schKelurahan").value.trim(),
+        Desa: document.getElementById("schDesa").value.trim(),
         kecamatan: document.getElementById("schKecamatan").value.trim(),
         kab_Kabupaten: document.getElementById("schKabKabupaten").value.trim(),
         provinsi: document.getElementById("schProvinsi").value.trim(),
@@ -2834,7 +2834,7 @@
 
       const alamatParts = [
         cfg.alamat_sekolah,
-        cfg.kelurahan ? `Kel. ${cfg.kelurahan}` : "",
+        cfg.Desa ? `Kel. ${cfg.Desa}` : "",
         cfg.kecamatan ? `Kec. ${cfg.kecamatan}` : "",
         cfg.kab_Kabupaten,
         cfg.provinsi,
